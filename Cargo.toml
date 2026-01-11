@@ -1,0 +1,22 @@
+[package]
+name = "serde-file-format"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.54", default-features = false, features = [
+  "derive",
+  "std",
+], optional = true }
+schemars = { version = "1.2.0", optional = true }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = { version = "1.0.149", optional = true }
+serde_yml = { version = "0.0.12", optional = true }
+thiserror = "2.0.17"
+toml = { version = "0.9.11", optional = true }
+
+[features]
+default = ["all"]
+all = ["all_formats", "all_helpers"]
+all_formats = ["serde_json", "serde_yml", "toml"]
+all_helpers = ["clap", "schemars"]
