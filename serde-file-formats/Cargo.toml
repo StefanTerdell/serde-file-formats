@@ -1,0 +1,19 @@
+[package]
+name = "serde-file-format"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+clap = { workspace = true, optional = true }
+schemars = { workspace = true, optional = true }
+serde.workspace = true
+serde_json = { workspace = true, optional = true }
+serde_yml = { workspace = true, optional = true }
+thiserror.workspace = true
+toml = { workspace = true, optional = true }
+
+[features]
+default = ["all"]
+all = ["all_formats", "all_helpers"]
+all_formats = ["serde_json", "serde_yml", "toml"]
+all_helpers = ["clap", "schemars"]

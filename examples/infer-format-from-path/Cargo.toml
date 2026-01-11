@@ -1,0 +1,7 @@
+[package]
+name = "infer-format-from-path-example"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde-file-format = { path = "../../serde-file-formats", features = ["all"] }

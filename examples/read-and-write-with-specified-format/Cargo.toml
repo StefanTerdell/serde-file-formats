@@ -1,0 +1,8 @@
+[package]
+name = "read-and-write-with-specified-format-example"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde-file-format = { path = "../../serde-file-formats", features = ["all"] }
+serde = { workspace = true, features = ["derive"] }

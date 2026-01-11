@@ -1,7 +1,3 @@
-pub trait SerdeFileFormatExt: SerializeToFile + DeserializeFromFile {}
-
-impl<T: SerializeToFile + DeserializeFromFile> SerdeFileFormatExt for T {}
-
 pub trait SerializeToFile: serde::Serialize + Sized {
     fn to_file(
         &self,

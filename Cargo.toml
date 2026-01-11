@@ -1,22 +1,21 @@
-[package]
-name = "serde-file-format"
+[workspace]
+members = [
+    "serde-file-formats",
+    "examples/infer-format-from-path",
+    "examples/read-and-write-with-inferred-format",
+    "examples/read-and-write-with-specified-format",
+]
+resolver = "3"
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
-clap = { version = "4.5.54", default-features = false, features = [
-  "derive",
-  "std",
-], optional = true }
-schemars = { version = "1.2.0", optional = true }
+[workspace.dependencies]
+clap = { version = "4.5.54", default-features = false, features = ["derive", "std"] }
+schemars = { version = "1.2.0" }
 serde = { version = "1.0.228", features = ["derive"] }
-serde_json = { version = "1.0.149", optional = true }
-serde_yml = { version = "0.0.12", optional = true }
+serde_json = { version = "1.0.149" }
+serde_yml = { version = "0.0.12" }
 thiserror = "2.0.17"
-toml = { version = "0.9.11", optional = true }
-
-[features]
-default = ["all"]
-all = ["all_formats", "all_helpers"]
-all_formats = ["serde_json", "serde_yml", "toml"]
-all_helpers = ["clap", "schemars"]
+toml = { version = "0.9.11" }

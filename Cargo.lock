@@ -87,6 +87,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "infer-format-from-path-example"
+version = "0.1.0"
+dependencies = [
+ "serde-file-format",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -124,6 +131,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc74d9a594b72ae6656596548f56f667211f8a97b3d4c3d467150794690dc40a"
 dependencies = [
  "proc-macro2",
+]
+
+[[package]]
+name = "read-and-write-with-inferred-format-example"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde-file-format",
+]
+
+[[package]]
+name = "read-and-write-with-specified-format-example"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde-file-format",
 ]
 
 [[package]]
