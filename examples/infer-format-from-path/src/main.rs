@@ -1,7 +1,7 @@
-use serde_file_format::SerdeFileFormat;
+use serde_file_formats::{SerdeFileFormat, SerdeFileFormatError};
 
 #[cfg_attr(test, test)]
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), SerdeFileFormatError> {
     for (path, expected) in [
         ("config.json", Some(SerdeFileFormat::Json)),
         ("config.yaml", Some(SerdeFileFormat::Yaml)),

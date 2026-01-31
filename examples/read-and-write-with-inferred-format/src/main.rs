@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use serde_file_format::*;
+use serde_file_formats::*;
 
 #[derive(Serialize, Deserialize, Debug)]
 struct Config {

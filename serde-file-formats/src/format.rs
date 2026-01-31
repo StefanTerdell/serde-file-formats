@@ -23,7 +23,7 @@ impl SerdeFileFormat {
         return Ok(Self::Toml);
 
         #[cfg(not(any(feature = "serde_json", feature = "serde_yml", feature = "toml")))]
-        return Err(crate::SerdeFileFormatError::FormatFeatures);
+        return Err(crate::SerdeFileFormatError::NoFormatFeatures);
 
         unreachable!()
     }
@@ -63,7 +63,7 @@ impl SerdeFileFormat {
                 toml::from_slice(slice).map_err(crate::TomlSerdeFileFormatError::from)?
             }
             #[cfg(not(any(feature = "serde_json", feature = "serde_yml", feature = "toml")))]
-            _ => Err(crate::SerdeFileFormatError::FormatFeatures)?,
+            _ => Err(crate::SerdeFileFormatError::NoFormatFeatures)?,
         })
     }
 
@@ -88,7 +88,7 @@ impl SerdeFileFormat {
                 toml::to_string_pretty(value).map_err(crate::TomlSerdeFileFormatError::from)?
             }
             #[cfg(not(any(feature = "serde_json", feature = "serde_yml", feature = "toml")))]
-            _ => Err(crate::SerdeFileFormatError::FormatFeatures)?,
+            _ => Err(crate::SerdeFileFormatError::NoFormatFeatures)?,
         })
     }
 
@@ -100,5 +100,23 @@ impl SerdeFileFormat {
         std::fs::write(path, self.serialize_to_string(value)?)?;
 
         Ok(self)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn from_file_extension_should_work() {
+        for (path, expected) in [
+            ("config.json", Some(SerdeFileFormat::Json)),
+            ("config.yaml", Some(SerdeFileFormat::Yaml)),
+            ("config.yml", Some(SerdeFileFormat::Yaml)),
+            ("config.toml", Some(SerdeFileFormat::Toml)),
+            ("config.unknown", None),
+        ] {
+            assert_eq!(SerdeFileFormat::from_file_extension(path), expected);
+        }
     }
 }

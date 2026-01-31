@@ -13,7 +13,7 @@ pub enum SerdeFileFormatError {
     Io(#[from] std::io::Error),
     #[cfg(not(any(feature = "serde_json", feature = "serde_yml", feature = "toml")))]
     #[error("No format features enabled")]
-    FormatFeatures,
+    NoFormatFeatures,
 }
 
 #[cfg(feature = "toml")]

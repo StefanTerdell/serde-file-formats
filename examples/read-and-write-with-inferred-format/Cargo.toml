@@ -4,5 +4,5 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-serde-file-format = { path = "../../serde-file-formats", features = ["all"] }
+serde-file-formats = { path = "../../serde-file-formats" }
 serde = { workspace = true, features = ["derive"] }

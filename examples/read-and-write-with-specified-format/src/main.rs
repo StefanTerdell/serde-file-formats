@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use serde_file_format::*;
+use serde_file_formats::*;
 
 #[derive(Serialize, Deserialize, Debug)]
 struct Config {
@@ -7,7 +7,7 @@ struct Config {
     version: u32,
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), SerdeFileFormatError> {
     let config = Config {
         name: "my-app".to_string(),
         version: 42,

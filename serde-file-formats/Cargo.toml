@@ -1,5 +1,5 @@
 [package]
-name = "serde-file-format"
+name = "serde-file-formats"
 version.workspace = true
 edition.workspace = true
 
