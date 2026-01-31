@@ -2,6 +2,11 @@
 name = "serde-file-formats"
 version.workspace = true
 edition.workspace = true
+description = "Unified interface for serialising and deserialising Rust structs to multiple file formats"
+license = "MIT"
+repository = "https://github.com/stefan-terdell/serde-file-formats"
+keywords = ["serde", "serialization", "json", "yaml", "toml"]
+categories = ["encoding", "parser-implementations"]
 
 [dependencies]
 clap = { workspace = true, optional = true }
